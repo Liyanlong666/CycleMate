@@ -1,0 +1,17 @@
+# WeChat Mini Program
+node_modules/
+miniprogram_npm/
+dist/
+*.log
+.DS_Store
+
+# WeChat IDE
+project.private.config.json
+.vscode/
+
+# Cloud Functions
+cloudfunctions/**/node_modules/
+
+# OS files
+Thumbs.db
+desktop.ini

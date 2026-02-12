@@ -1,0 +1,51 @@
+<view class="container">
+  <!-- 仪表盘头部 -->
+  <view class="dashboard-header">
+    <view class="app-title">CycleMate 周期助手</view>
+    <view class="stats-card">
+      <view class="stat-item">
+        <text class="stat-num">{{totalCount}}</text>
+        <text class="stat-label">进行中任务</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{cycles.length > 0 ? cycles[0].daysRemaining : '-'}}</text>
+        <text class="stat-label">最近到期 (天)</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 任务列表 -->
+  <view class="list-container">
+    <block wx:for="{{cycles}}" wx:key="_id">
+      <view class="card {{item.isOverdue ? 'overdue' : ''}}" bindtap="goToEdit" data-id="{{item._id}}">
+        <view class="card-status-bar"></view>
+        <view class="card-content">
+          <view class="card-left">
+            <text class="project-name">{{item.project_name}}</text>
+            <text class="next-date">目标: {{item.next_due_date}}</text>
+          </view>
+          <view class="card-right">
+             <view class="days-badge {{item.isOverdue ? 'badge-red' : 'badge-green'}}">
+               <text class="days-num">{{item.daysRemaining}}</text>
+               <text class="days-unit">天</text>
+             </view>
+             <text class="status-text">{{item.isOverdue ? '已逾期' : '剩余'}}</text>
+          </view>
+        </view>
+        <view class="card-footer" wx:if="{{item.remark}}">
+          <text class="remark-icon">📝</text>
+          <text class="remark">{{item.remark}}</text>
+        </view>
+      </view>
+    </block>
+    
+    <view wx:if="{{cycles.length === 0}}" class="empty-state">
+      <image src="https://img.icons8.com/ios/100/cccccc/empty-box.png" class="empty-icon" />
+      <text>暂无任务，点击右下角添加</text>
+    </view>
+  </view>
+
+  <view class="fab" bindtap="goToAdd">
+    <text>+</text>
+  </view>
+</view>

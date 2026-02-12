@@ -1,0 +1,50 @@
+{
+    "collection_name": "cycles",
+    "description": "Stores user cycle tasks",
+    "fields": {
+        "_id": {
+            "type": "string",
+            "description": "Auto-generated ID"
+        },
+        "_openid": {
+            "type": "string",
+            "description": "User OpenID (System)"
+        },
+        "project_name": {
+            "type": "string",
+            "description": "Project Name (Patient Name alias)"
+        },
+        "start_date": {
+            "type": "string",
+            "description": "Last execution date (YYYY-MM-DD)"
+        },
+        "interval_days": {
+            "type": "number",
+            "description": "Cycle interval in days"
+        },
+        "next_due_date": {
+            "type": "string",
+            "description": "Next due date (YYYY-MM-DD)"
+        },
+        "gender": {
+            "type": "string",
+            "description": "Gender (男/女)"
+        },
+        "phone": {
+            "type": "string",
+            "description": "Contact Phone Number"
+        },
+        "remark": {
+            "type": "string",
+            "description": "Remarks/Task description"
+        },
+        "status": {
+            "type": "number",
+            "description": "1: Active, 0: Completed/Inactive"
+        },
+        "create_time": {
+            "type": "timestamp",
+            "description": "Record creation time"
+        }
+    }
+}

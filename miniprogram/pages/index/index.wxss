@@ -1,0 +1,188 @@
+/* 基础容器 */
+.container {
+  min-height: 100vh;
+  background-color: #f0f2f5;
+  padding: 0;
+}
+
+/* 仪表盘头部 - 商务深色风 */
+.dashboard-header {
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  padding: 40rpx 40rpx 120rpx 40rpx; /* 底部留白给列表悬浮 */
+  color: white;
+  border-bottom-left-radius: 40rpx;
+  border-bottom-right-radius: 40rpx;
+}
+
+.app-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 30rpx;
+  opacity: 0.9;
+}
+
+.stats-card {
+  display: flex;
+  justify-content: space-around;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-num {
+  font-size: 56rpx;
+  font-weight: bold;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  opacity: 0.7;
+}
+
+/* 列表容器 - 悬浮覆盖效果 */
+.list-container {
+  padding: 0 30rpx;
+  margin-top: -80rpx; /* 核心：向上偏移覆盖头部 */
+  padding-bottom: 120rpx;
+}
+
+/* 卡片样式优化 */
+.card {
+  background: white;
+  border-radius: 16rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 左侧状态条 */
+.card-status-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 8rpx;
+  background-color: #07c160; /* 默认绿色 */
+}
+
+.card.overdue .card-status-bar {
+  background-color: #ff4d4f; /* 逾期红色 */
+}
+
+/* 卡片内容布局 */
+.card-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx 30rpx 20rpx 40rpx; /* 左侧留出 status-bar 空间 */
+}
+
+.card-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 8rpx;
+}
+
+.next-date {
+  font-size: 24rpx;
+  color: #95a5a6;
+}
+
+.card-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.days-badge {
+  display: flex;
+  align-items: baseline;
+}
+
+.badge-green { color: #07c160; }
+.badge-red { color: #ff4d4f; }
+
+.days-num {
+  font-size: 48rpx;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.days-unit {
+  font-size: 24rpx;
+  margin-left: 4rpx;
+}
+
+.status-text {
+  font-size: 20rpx;
+  color: #bdc3c7;
+  margin-top: 4rpx;
+}
+
+/* 卡片底部备注 */
+.card-footer {
+  padding: 16rpx 30rpx 20rpx 40rpx;
+  border-top: 1rpx solid #f8f9fa;
+  display: flex;
+  align-items: center;
+}
+
+.remark-icon {
+  font-size: 24rpx;
+  margin-right: 10rpx;
+}
+
+.remark {
+  font-size: 26rpx;
+  color: #7f8c8d;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 100rpx;
+  color: #95a5a6;
+  font-size: 28rpx;
+}
+
+.empty-icon {
+  width: 100rpx;
+  height: 100rpx;
+  margin-bottom: 20rpx;
+  opacity: 0.5;
+}
+
+/* 悬浮按钮 - 保持原有但优化阴影 */
+.fab {
+  position: fixed;
+  bottom: 50rpx;
+  right: 40rpx;
+  width: 110rpx;
+  height: 110rpx;
+  background-color: #07c160;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 8rpx 20rpx rgba(7, 193, 96, 0.4);
+  color: white;
+  font-size: 60rpx;
+  padding-bottom: 10rpx;
+  box-sizing: border-box;
+  z-index: 100;
+}

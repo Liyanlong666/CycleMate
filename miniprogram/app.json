@@ -1,0 +1,14 @@
+{
+    "pages": [
+        "pages/index/index",
+        "pages/edit/edit"
+    ],
+    "window": {
+        "backgroundColor": "#f0f2f5",
+        "backgroundTextStyle": "light",
+        "navigationBarBackgroundColor": "#2c3e50",
+        "navigationBarTitleText": "CycleMate",
+        "navigationBarTextStyle": "white"
+    },
+    "sitemapLocation": "sitemap.json"
+}

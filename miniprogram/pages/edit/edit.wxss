@@ -1,0 +1,73 @@
+.container {
+  padding: 30rpx;
+}
+
+.form-group {
+  margin-bottom: 30rpx;
+}
+
+.label {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+}
+
+.input, .picker, .value {
+  border: 1rpx solid #eee;
+  padding: 20rpx;
+  border-radius: 8rpx;
+  font-size: 32rpx;
+  background: white;
+}
+
+.stepper-container {
+  display: flex;
+  align-items: center;
+}
+
+.stepper-btn {
+  width: 80rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  background: #f0f0f0;
+  border-radius: 8rpx;
+  margin: 0;
+  padding: 0;
+}
+
+.stepper-input {
+  flex: 1;
+  text-align: center;
+  font-size: 32rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  border-top: 1rpx solid #eee;
+  border-bottom: 1rpx solid #eee;
+  margin: 0 10rpx;
+}
+
+.radio-group {
+    display: flex;
+    align-items: center;
+}
+
+.radio {
+    margin-right: 40rpx;
+    font-size: 32rpx;
+    display: flex;
+    align-items: center;
+}
+
+.radio radio {
+    transform: scale(0.9);
+    margin-right: 10rpx;
+}
+
+.btn-area {
+  margin-top: 60rpx;
+}
+
+.delete-btn {
+  margin-top: 30rpx;
+}

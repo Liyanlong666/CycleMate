@@ -1,0 +1,58 @@
+<view class="container">
+  <form bindsubmit="saveCycle">
+    <view class="form-group">
+      <view class="label">姓名</view>
+      <input class="input" name="project_name" placeholder="请输入姓名" value="{{project_name}}" />
+    </view>
+
+    <view class="form-group">
+      <view class="label">性别</view>
+      <radio-group class="radio-group" bindchange="bindGenderChange">
+        <label class="radio">
+          <radio value="男" checked="{{gender === '男'}}" color="#07c160"/>男
+        </label>
+        <label class="radio">
+          <radio value="女" checked="{{gender === '女'}}" color="#07c160"/>女
+        </label>
+      </radio-group>
+    </view>
+
+    <view class="form-group">
+      <view class="label">联系方式</view>
+      <input class="input" name="phone" type="number" placeholder="请输入手机号" value="{{phone}}" maxlength="11" />
+    </view>
+
+    <view class="form-group">
+      <view class="label">上次日期</view>
+      <picker mode="date" value="{{start_date}}" bindchange="bindDateChange">
+        <view class="picker">
+          {{start_date || '请选择日期'}}
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <view class="label">循环间隔 (天)</view>
+      <view class="stepper-container">
+        <button class="stepper-btn" bindtap="decreaseInterval">-</button>
+        <input class="stepper-input" type="number" value="{{interval_days}}" bindinput="bindIntervalInput" />
+        <button class="stepper-btn" bindtap="increaseInterval">+</button>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <view class="label">目标日期 (自动计算)</view>
+      <view class="value">{{next_due_date}}</view>
+    </view>
+
+    <view class="form-group">
+      <view class="label">备注</view>
+      <input class="input" name="remark" placeholder="请输入备注" value="{{remark}}" />
+    </view>
+
+    <view class="btn-area">
+      <button formType="submit" type="primary">保存并订阅提醒</button>
+      <button wx:if="{{isEdit}}" type="warn" bindtap="deleteCycle" class="delete-btn">删除</button>
+    </view>
+  </form>
+</view>
