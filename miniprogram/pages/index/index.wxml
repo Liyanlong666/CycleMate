@@ -1,5 +1,4 @@
 <view class="container">
-  <!-- 仪表盘头部 -->
   <view class="dashboard-header">
     <view class="app-title">CycleMate 周期助手</view>
     <view class="stats-card">
@@ -14,7 +13,6 @@
     </view>
   </view>
 
-  <!-- 任务列表 -->
   <view class="list-container">
     <block wx:for="{{cycles}}" wx:key="_id">
       <view class="card {{item.isOverdue ? 'overdue' : ''}}" bindtap="goToEdit" data-id="{{item._id}}">
@@ -22,7 +20,8 @@
         <view class="card-content">
           <view class="card-left">
             <text class="project-name">{{item.project_name}}</text>
-            <text class="next-date">目标: {{item.next_due_date}}</text>
+            <text class="next-date">{{item.node_type}} · 目标: {{item.next_due_date}}</text>
+            <text class="minor-text">提前 {{item.remind_before_days}} 天提醒</text>
           </view>
           <view class="card-right">
              <view class="days-badge {{item.isOverdue ? 'badge-red' : 'badge-green'}}">
@@ -36,9 +35,12 @@
           <text class="remark-icon">📝</text>
           <text class="remark">{{item.remark}}</text>
         </view>
+        <view class="card-action">
+          <button class="action-btn" size="mini" catchtap="markDone" data-id="{{item._id}}" data-next-date="{{item.next_due_date}}" data-interval="{{item.interval_days}}">已完成本次</button>
+        </view>
       </view>
     </block>
-    
+
     <view wx:if="{{cycles.length === 0}}" class="empty-state">
       <image src="https://img.icons8.com/ios/100/cccccc/empty-box.png" class="empty-icon" />
       <text>暂无任务，点击右下角添加</text>

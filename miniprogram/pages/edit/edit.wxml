@@ -1,33 +1,21 @@
 <view class="container">
   <form bindsubmit="saveCycle">
     <view class="form-group">
-      <view class="label">姓名</view>
-      <input class="input" name="project_name" placeholder="请输入姓名" value="{{project_name}}" />
+      <view class="label">患者代号</view>
+      <input class="input" name="project_name" placeholder="请输入患者代号" value="{{project_name}}" />
     </view>
 
     <view class="form-group">
-      <view class="label">性别</view>
-      <radio-group class="radio-group" bindchange="bindGenderChange">
-        <label class="radio">
-          <radio value="男" checked="{{gender === '男'}}" color="#07c160"/>男
-        </label>
-        <label class="radio">
-          <radio value="女" checked="{{gender === '女'}}" color="#07c160"/>女
-        </label>
-      </radio-group>
-    </view>
-
-    <view class="form-group">
-      <view class="label">联系方式</view>
-      <input class="input" name="phone" type="number" placeholder="请输入手机号" value="{{phone}}" maxlength="11" />
+      <view class="label">节点类型</view>
+      <picker mode="selector" range="{{nodeTypeOptions}}" value="{{nodeTypeIndex}}" bindchange="bindNodeTypeChange">
+        <view class="picker">{{node_type}}</view>
+      </picker>
     </view>
 
     <view class="form-group">
       <view class="label">上次日期</view>
       <picker mode="date" value="{{start_date}}" bindchange="bindDateChange">
-        <view class="picker">
-          {{start_date || '请选择日期'}}
-        </view>
+        <view class="picker">{{start_date || '请选择日期'}}</view>
       </picker>
     </view>
 
@@ -41,13 +29,18 @@
     </view>
 
     <view class="form-group">
+      <view class="label">提前提醒 (天)</view>
+      <input class="input" type="number" value="{{remind_before_days}}" bindinput="bindRemindBeforeInput" />
+    </view>
+
+    <view class="form-group">
       <view class="label">目标日期 (自动计算)</view>
       <view class="value">{{next_due_date}}</view>
     </view>
 
     <view class="form-group">
       <view class="label">备注</view>
-      <input class="input" name="remark" placeholder="请输入备注" value="{{remark}}" />
+      <input class="input" name="remark" placeholder="如：注意抽血常规" value="{{remark}}" />
     </view>
 
     <view class="btn-area">

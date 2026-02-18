@@ -12,7 +12,11 @@
         },
         "project_name": {
             "type": "string",
-            "description": "Project Name (Patient Name alias)"
+            "description": "Patient alias/code"
+        },
+        "node_type": {
+            "type": "string",
+            "description": "Follow-up node type: 化疗/血常规/复查"
         },
         "start_date": {
             "type": "string",
@@ -26,13 +30,9 @@
             "type": "string",
             "description": "Next due date (YYYY-MM-DD)"
         },
-        "gender": {
-            "type": "string",
-            "description": "Gender (男/女)"
-        },
-        "phone": {
-            "type": "string",
-            "description": "Contact Phone Number"
+        "remind_before_days": {
+            "type": "number",
+            "description": "Days before due date to send reminder"
         },
         "remark": {
             "type": "string",

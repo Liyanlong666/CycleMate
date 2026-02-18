@@ -1,15 +1,34 @@
-const app = getApp();
 const db = wx.cloud.database();
+
+const TEMPLATE_ID = '30p1QaO9dhlH-U52ZiOPDwG47ZVpzi-cysc9aR9O91o';
+const MS_PER_DAY = 24 * 60 * 60 * 1000;
+
+function formatDate(date) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, '0');
+    const d = String(date.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+}
+
+function parseDateString(dateStr) {
+    const parts = (dateStr || '').split('-').map(Number);
+    if (parts.length !== 3 || parts.some(Number.isNaN)) {
+        return null;
+    }
+    return new Date(parts[0], parts[1] - 1, parts[2]);
+}
 
 Page({
     data: {
         id: null,
         isEdit: false,
         project_name: '',
-        gender: '男',
-        phone: '',
+        nodeTypeOptions: ['化疗', '血常规', '复查'],
+        nodeTypeIndex: 0,
+        node_type: '化疗',
         start_date: '',
         interval_days: 21,
+        remind_before_days: 1,
         next_due_date: '',
         remark: ''
     },
@@ -21,108 +40,121 @@ Page({
                 isEdit: true
             });
             this.loadCycle(options.id);
-        } else {
-            // Default to today
-            const now = new Date();
-            const todayStr = now.toISOString().split('T')[0];
-            this.setData({
-                start_date: todayStr
-            });
-            this.calculateNextDueDate(todayStr, 21);
+            return;
         }
+
+        const todayStr = formatDate(new Date());
+        this.setData({
+            start_date: todayStr
+        });
+        this.calculateNextDueDate(todayStr, this.data.interval_days);
     },
 
     loadCycle: function (id) {
         db.collection('cycles').doc(id).get().then(res => {
+            const record = res.data || {};
+            const nodeType = record.node_type || '化疗';
+            const nodeTypeIndex = this.data.nodeTypeOptions.findIndex(item => item === nodeType);
+
             this.setData({
-                project_name: res.data.project_name,
-                gender: res.data.gender || '男',
-                phone: res.data.phone || '',
-                start_date: res.data.start_date,
-                interval_days: res.data.interval_days,
-                next_due_date: res.data.next_due_date,
-                remark: res.data.remark
+                project_name: record.project_name || '',
+                node_type: nodeType,
+                nodeTypeIndex: nodeTypeIndex === -1 ? 0 : nodeTypeIndex,
+                start_date: record.start_date || '',
+                interval_days: Math.max(1, Number(record.interval_days) || 21),
+                remind_before_days: Math.max(0, Number(record.remind_before_days == null ? 1 : record.remind_before_days)),
+                next_due_date: record.next_due_date || '',
+                remark: record.remark || ''
             });
+        }).catch(err => {
+            console.error('Load failed', err);
+            wx.showToast({ title: '加载失败', icon: 'none' });
         });
     },
 
-    bindGenderChange: function (e) {
+    bindNodeTypeChange: function (e) {
+        const index = Number(e.detail.value) || 0;
         this.setData({
-            gender: e.detail.value
+            nodeTypeIndex: index,
+            node_type: this.data.nodeTypeOptions[index]
         });
     },
 
     bindDateChange: function (e) {
+        const startDate = e.detail.value;
         this.setData({
-            start_date: e.detail.value
+            start_date: startDate
         });
-        this.calculateNextDueDate(e.detail.value, this.data.interval_days);
+        this.calculateNextDueDate(startDate, this.data.interval_days);
     },
 
     bindIntervalInput: function (e) {
-        const val = parseInt(e.detail.value) || 0;
+        const interval = Math.max(1, parseInt(e.detail.value, 10) || 1);
         this.setData({
-            interval_days: val
+            interval_days: interval
         });
-        this.calculateNextDueDate(this.data.start_date, val);
+        this.calculateNextDueDate(this.data.start_date, interval);
+    },
+
+    bindRemindBeforeInput: function (e) {
+        const remindBefore = Math.max(0, parseInt(e.detail.value, 10) || 0);
+        this.setData({
+            remind_before_days: remindBefore
+        });
     },
 
     increaseInterval: function () {
-        const newVal = this.data.interval_days + 1;
-        this.setData({
-            interval_days: newVal
-        });
-        this.calculateNextDueDate(this.data.start_date, newVal);
+        const interval = this.data.interval_days + 1;
+        this.setData({ interval_days: interval });
+        this.calculateNextDueDate(this.data.start_date, interval);
     },
 
     decreaseInterval: function () {
-        const newVal = Math.max(1, this.data.interval_days - 1);
-        this.setData({
-            interval_days: newVal
-        });
-        this.calculateNextDueDate(this.data.start_date, newVal);
+        const interval = Math.max(1, this.data.interval_days - 1);
+        this.setData({ interval_days: interval });
+        this.calculateNextDueDate(this.data.start_date, interval);
     },
 
     calculateNextDueDate: function (startDateStr, interval) {
-        if (!startDateStr) return;
-        const startDate = new Date(startDateStr);
-        const nextDate = new Date(startDate.getTime() + interval * 24 * 60 * 60 * 1000);
-        const nextDateStr = nextDate.toISOString().split('T')[0];
+        const startDate = parseDateString(startDateStr);
+        if (!startDate) return;
+
+        const nextDate = new Date(startDate.getTime() + interval * MS_PER_DAY);
         this.setData({
-            next_due_date: nextDateStr
+            next_due_date: formatDate(nextDate)
         });
     },
 
     saveCycle: function (e) {
         const formData = e.detail.value;
-        const data = {
-            project_name: formData.project_name,
-            gender: this.data.gender,
-            phone: formData.phone,
+        const projectName = (formData.project_name || '').trim();
+
+        if (!projectName || !this.data.start_date || !this.data.next_due_date) {
+            wx.showToast({ title: '请补全必填项', icon: 'none' });
+            return;
+        }
+
+        const payload = {
+            project_name: projectName,
+            node_type: this.data.node_type,
             start_date: this.data.start_date,
             interval_days: this.data.interval_days,
+            remind_before_days: this.data.remind_before_days,
             next_due_date: this.data.next_due_date,
-            remark: formData.remark,
+            remark: formData.remark || '',
             status: 1
         };
 
-        // Add create_time only for new records to avoid overwriting it
         if (!this.data.isEdit) {
-            data.create_time = db.serverDate();
+            payload.create_time = db.serverDate();
         }
 
-        // Request Subscription
-        // IMPORTANT: Replace with your actual Template ID
-        const tmplId = '30p1QaO9dhlH-U52ZiOPDwG47ZVpzi-cysc9aR9O91o';
-
         wx.requestSubscribeMessage({
-            tmplIds: [tmplId],
-            complete: (res) => {
-                console.log('Subscribe result:', res);
-                // Proceed to save regardless of subscription result (user might decline)
+            tmplIds: [TEMPLATE_ID],
+            complete: () => {
                 if (this.data.isEdit) {
                     db.collection('cycles').doc(this.data.id).update({
-                        data: data
+                        data: payload
                     }).then(() => {
                         wx.navigateBack();
                     }).catch(err => {
@@ -131,7 +163,7 @@ Page({
                     });
                 } else {
                     db.collection('cycles').add({
-                        data: data
+                        data: payload
                     }).then(() => {
                         wx.navigateBack();
                     }).catch(err => {
@@ -148,13 +180,12 @@ Page({
             title: '提示',
             content: '确定要删除吗？',
             success: (res) => {
-                if (res.confirm) {
-                    db.collection('cycles').doc(this.data.id).update({
-                        data: { status: 0 }
-                    }).then(() => {
-                        wx.navigateBack();
-                    });
-                }
+                if (!res.confirm) return;
+                db.collection('cycles').doc(this.data.id).update({
+                    data: { status: 0 }
+                }).then(() => {
+                    wx.navigateBack();
+                });
             }
         });
     }

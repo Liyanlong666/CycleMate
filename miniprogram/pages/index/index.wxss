@@ -132,12 +132,30 @@
   margin-top: 4rpx;
 }
 
+.minor-text {
+  font-size: 22rpx;
+  color: #a0a8b0;
+  margin-top: 8rpx;
+}
+
 /* 卡片底部备注 */
 .card-footer {
   padding: 16rpx 30rpx 20rpx 40rpx;
   border-top: 1rpx solid #f8f9fa;
   display: flex;
   align-items: center;
+}
+
+.card-action {
+  padding: 0 30rpx 20rpx 40rpx;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.action-btn {
+  background: #07c160;
+  color: #fff;
+  border: none;
 }
 
 .remark-icon {
