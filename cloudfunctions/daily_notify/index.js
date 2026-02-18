@@ -1,7 +1,8 @@
 const cloud = require('wx-server-sdk');
+const functionConfig = require('./config/function-config.local');
 
 cloud.init({
-    env: 'cloud1-4g2fndlna46300f7'
+    env: functionConfig.cloudEnvId
 });
 
 const db = cloud.database();
@@ -53,7 +54,7 @@ async function loadAllActiveCycles() {
     return all;
 }
 
-exports.main = async (event, context) => {
+exports.main = async () => {
     const todayStr = formatChinaDate(new Date());
 
     try {
@@ -83,7 +84,7 @@ exports.main = async (event, context) => {
                         thing3: { value: nodeTypeText },
                         thing4: { value: remarkText }
                     },
-                    templateId: '30p1QaO9dhlH-U52ZiOPDwG47ZVpzi-cysc9aR9O91o'
+                    templateId: functionConfig.subscribeTemplateId
                 });
                 return { _id: item._id, result: 'success' };
             } catch (err) {

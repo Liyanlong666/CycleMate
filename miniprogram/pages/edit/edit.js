@@ -1,6 +1,7 @@
 const db = wx.cloud.database();
 
-const TEMPLATE_ID = '30p1QaO9dhlH-U52ZiOPDwG47ZVpzi-cysc9aR9O91o';
+const app = getApp();
+const TEMPLATE_ID = app.globalData.subscribeTemplateId;
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
 function formatDate(date) {

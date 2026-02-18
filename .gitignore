@@ -11,6 +11,10 @@ project.private.config.json
 
 # Cloud Functions
 cloudfunctions/**/node_modules/
+cloudfunctions/**/config/*.local.js
+
+# Local Config
+miniprogram/config/*.local.js
 
 # OS files
 Thumbs.db

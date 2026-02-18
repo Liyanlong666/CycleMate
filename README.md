@@ -14,9 +14,11 @@ CycleMate 是一款基于微信小程序原生框架和微信云开发（Serverl
 CycleMate/
 ├── miniprogram/          # 小程序前端代码
 │   ├── pages/            # 页面文件夹 (首页、编辑页)
+│   ├── config/           # 小程序配置 (example/local)
 │   ├── app.js/json/wxss  # 全局配置
 ├── cloudfunctions/       # 微信云函数
 │   └── daily_notify/     # 每日定时推送提醒的云函数
+│       └── config/       # 云函数配置 (example/local)
 ├── database_schema.json  # 数据库结构参考
 ├── project.config.json   # 微信开发者工具项目配置
 └── 文档.md               # 项目技术方案及审核策略
@@ -44,6 +46,27 @@ CycleMate/
     - 右键 `cloudfunctions/daily_notify` 目录，选择“本地安装依赖”。
     - 上传并部署云函数，并配置定时触发器（Cron: `0 0 9 * * * *` 每天上午9点）。
 5.  **配置订阅消息**：在微信小程序后台申请“日程提醒”模板，并将模板 ID 更新至云函数代码中。
+
+## ⚙️ 配置与安全（必做）
+
+为避免把环境 ID、模板 ID 写死在代码中，项目使用本地配置文件：
+
+- 小程序配置：
+  - 示例文件：`miniprogram/config/app-config.example.js`
+  - 本地文件：`miniprogram/config/app-config.local.js`
+- 云函数配置：
+  - 示例文件：`cloudfunctions/daily_notify/config/function-config.example.js`
+  - 本地文件：`cloudfunctions/daily_notify/config/function-config.local.js`
+
+配置键命名统一使用 `camelCase`：
+- `cloudEnvId`
+- `subscribeTemplateId`
+
+安全规则：
+- `*.local.js` 为真实配置，只在本机保留，不提交远程仓库。
+- `.gitignore` 已忽略：
+  - `miniprogram/config/*.local.js`
+  - `cloudfunctions/**/config/*.local.js`
 
 ## 📝 许可证
 
